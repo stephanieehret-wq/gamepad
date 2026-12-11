@@ -1,0 +1,102 @@
+.review-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.review-modal-box {
+  width: 100%;
+  max-width: 540px;
+  padding: 20px 24px 24px 24px;
+  border-radius: 8px;
+  background-color: #202024;
+  color: #ffffff;
+}
+
+.review-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #35353d;
+}
+
+.review-modal-title {
+  font-size: 16px;
+  color: #e0e0e6;
+}
+
+.review-modal-close-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #b5b5b5;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.review-modal-close-btn:hover {
+  color: #ffffff;
+}
+
+.review-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.review-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.review-modal-label {
+  font-size: 12px;
+  color: #8f8f99;
+}
+
+.review-modal-input,
+.review-modal-textarea {
+  width: 100%;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  background-color: #ffffff;
+  color: #17171a;
+  font-size: 14px;
+}
+
+.review-modal-input {
+  height: 35px;
+  padding: 0 15px;
+}
+
+.review-modal-textarea {
+  height: 110px;
+  resize: vertical;
+}
+
+.review-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.review-modal-submit-btn {
+  padding: 8px 25px;
+  border: none;
+  border-radius: 5px;
+  background-color: #ff4655;
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.review-modal-submit-btn:hover {
+  background-color: #ff4655;
+}

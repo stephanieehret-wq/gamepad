@@ -1,0 +1,188 @@
+.game-detail-main {
+  padding-top: 35px;
+  padding-bottom: 60px;
+  color: #ffffff;
+}
+
+.game-detail-status {
+  text-align: center;
+  margin-top: 60px;
+  font-size: 16px;
+  color: #b5b5b5;
+}
+
+.game-detail-header {
+  margin-bottom: 25px;
+}
+
+.game-detail-title {
+  display: inline-block;
+  font-size: 26px;
+  color: #ffffff;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #ff4655;
+  margin-top: 30px;
+}
+
+/* Bloc principal 2 colonnes (image à gauche, infos à droite) */
+.game-detail-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 35px;
+  margin-bottom: 55px;
+}
+
+.game-detail-cover-box {
+  width: 480px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  background-color: #202024;
+}
+
+.game-detail-cover {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.game-detail-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Boutons d'action en haut à droite */
+.game-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.game-detail-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  background-color: #202024;
+  color: #ffffff;
+  border: 1px solid #4a4a55;
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.game-detail-btn:hover {
+  border-color: #ff4655;
+}
+
+.game-detail-btn-saved {
+  border-color: #4caf50;
+  color: #4caf50;
+}
+
+.game-detail-error {
+  color: #ff4655;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+/* Grille 2 colonnes pour Platforms / Genre / Released date / Developer / Publisher / Age rating */
+.game-detail-meta-grid {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 20px;
+}
+
+.game-detail-meta-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.game-detail-meta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.game-detail-meta-label {
+  font-size: 12px;
+  color: #8f8f99;
+}
+
+.game-detail-meta-value {
+  font-size: 13px;
+  color: #ffffff;
+  line-height: 15px;
+}
+
+/* Description About */
+.game-detail-about {
+  margin-top: 5px;
+}
+
+.game-detail-about-title {
+  font-size: 12px;
+  color: #8f8f99;
+  margin-bottom: 5px;
+}
+
+.game-detail-description {
+  font-size: 13px;
+  line-height: 20px;
+  color: #e0e0e6;
+  max-height: 120px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+/* Sections centrées du bas (Games like... et Reviews) */
+.game-detail-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 50px;
+}
+
+.game-detail-section-title {
+  display: inline-block;
+  font-size: 20px;
+  color: #ffffff;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #ff4655;
+  margin-bottom: 30px;
+  margin-top: 30px;
+}
+
+.game-detail-series-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.game-detail-empty {
+  font-size: 16px;
+  color: #d0d0d8;
+  margin-top: 15px;
+}
+
+.game-detail-reviews-list {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.game-detail-review-item {
+  width: 100%;
+}

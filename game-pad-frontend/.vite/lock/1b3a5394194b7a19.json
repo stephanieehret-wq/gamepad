@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "/Users/stephanieehret/LeReacteur/game-pad-frontend",
+  "configFile": null,
+  "mode": "development",
+  "pid": 72358,
+  "startTime": "darwin:Sun Dec  6 13:33:06 2026",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}

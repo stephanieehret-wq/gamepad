@@ -1,0 +1,58 @@
+.collection-main {
+  padding-top: 40px;
+  padding-bottom: 60px;
+  color: #ffffff;
+}
+
+.collection-title {
+  display: inline-block;
+  font-size: 40px;
+  color: #ffffff;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #ff4655;
+  margin-bottom: 35px;
+  padding-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.collection-status {
+  text-align: center;
+  margin-top: 60px;
+  font-size: 16px;
+  color: #b5b5b5;
+}
+
+.collection-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.collection-card-wrapper {
+  position: relative;
+  margin-top: 40px;
+}
+
+.collection-remove-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: none;
+  background-color: #ff4655;
+  color: #ffffff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.collection-remove-badge:hover {
+  background-color: #e03b49;
+}

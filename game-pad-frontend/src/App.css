@@ -1,0 +1,12 @@
+body {
+  margin: 0;
+  background-color: #111319;
+  color: #ffffff;
+  font-family: sans-serif;
+}
+
+.container {
+  max-width: 984px;
+  margin: 0 auto;
+  padding: 0 24px;
+}

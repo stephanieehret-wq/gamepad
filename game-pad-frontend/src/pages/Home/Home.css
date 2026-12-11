@@ -1,0 +1,53 @@
+.home-main {
+  padding-top: 35px;
+  padding-bottom: 50px;
+}
+
+.home-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0px;
+  margin-bottom: 20px;
+}
+
+.home-title-logo {
+  height: 45px;
+  width: auto;
+  display: block;
+}
+
+.home-subtitle {
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  color: #a0a0ab;
+  margin-top: -15px;
+  margin-bottom: 30px;
+}
+
+.home-section-title,
+.home-results-count {
+  font-size: 20px;
+  color: #ffffff;
+  margin-top: 0px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-status {
+  text-align: center;
+  color: #a0a0ab;
+  font-size: 16px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.games-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px;
+}

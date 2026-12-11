@@ -1,0 +1,52 @@
+.game-card-link {
+  text-decoration: none;
+  display: block;
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.game-card {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border-radius: 10px;
+  background-color: #18181c;
+  border: 1px solid #2a2a30;
+}
+
+.game-card:hover {
+  border-color: #ff4655;
+}
+
+.game-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.game-card-overlay {
+  position: absolute;
+  left: 0px;
+  right: 0px;
+  bottom: 0px;
+  padding: 24px 10px 10px 10px;
+  background-color: #2a2a30;
+}
+
+.game-card-title {
+  margin: 0px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 20px;
+}
+
+.game-card-rating {
+  margin-top: 5px;
+  margin-right: 0px;
+  margin-bottom: 0px;
+  margin-left: 0px;
+  font-size: 11px;
+  color: white;
+}
