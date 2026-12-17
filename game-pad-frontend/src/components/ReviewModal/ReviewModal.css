@@ -1,3 +1,4 @@
+/* Fond plein écran qui recouvre la page derrière la modale */
 .review-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -8,6 +9,7 @@
   z-index: 100;
 }
 
+/* Boîte principale de la modale centrée à l'écran */
 .review-modal-box {
   width: 100%;
   max-width: 540px;
@@ -17,6 +19,7 @@
   color: #ffffff;
 }
 
+/* En-tête de la modale avec le titre à gauche et le bouton fermer à droite */
 .review-modal-header {
   display: flex;
   justify-content: space-between;
@@ -26,11 +29,13 @@
   border-bottom: 1px solid #35353d;
 }
 
+/* Titre de la modale */
 .review-modal-title {
   font-size: 16px;
   color: #e0e0e6;
 }
 
+/* Bouton de fermeture (×) */
 .review-modal-close-btn {
   padding: 0;
   border: none;
@@ -40,27 +45,32 @@
   cursor: pointer;
 }
 
+/* Passage du bouton fermer en blanc au survol */
 .review-modal-close-btn:hover {
   color: #ffffff;
 }
 
+/* Disposition verticale des champs du formulaire */
 .review-modal-form {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
+/* Bloc regroupant un label et son champ de saisie */
 .review-modal-field {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
 
+/* Étiquette au-dessus de chaque champ */
 .review-modal-label {
   font-size: 12px;
   color: #8f8f99;
 }
 
+/* Style commun aux champs input et textarea */
 .review-modal-input,
 .review-modal-textarea {
   width: 100%;
@@ -72,21 +82,25 @@
   font-size: 14px;
 }
 
+/* Hauteur fixe pour le champ du titre */
 .review-modal-input {
   height: 35px;
   padding: 0 15px;
 }
 
+/* Zone de texte plus haute et redimensionnable verticalement */
 .review-modal-textarea {
   height: 110px;
   resize: vertical;
 }
 
+/* Alignement du bouton de publication à droite */
 .review-modal-actions {
   display: flex;
   justify-content: flex-end;
 }
 
+/* Bouton rouge pour publier l'avis */
 .review-modal-submit-btn {
   padding: 8px 25px;
   border: none;
@@ -97,6 +111,7 @@
   cursor: pointer;
 }
 
+/* Maintient la couleur rouge au survol du bouton */
 .review-modal-submit-btn:hover {
   background-color: #ff4655;
 }

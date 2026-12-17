@@ -1,3 +1,4 @@
+/* Barre globale des filtres en flexbox */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -9,18 +10,21 @@
   margin-bottom: 25px;
 }
 
+/* Groupe des listes déroulantes à gauche */
 .filters-left {
   display: flex;
   align-items: center;
   gap: 15px;
 }
 
+/* Groupe du tri et du bouton à droite */
 .filters-right {
   display: flex;
   align-items: center;
   gap: 15px;
 }
 
+/* Style des menus déroulants et flèche personnalisée */
 .filters-select {
   height: 35px;
   padding: 0 35px 0 15px;
@@ -37,11 +41,13 @@
   outline: none;
 }
 
+/* Bordure rouge au survol ou au focus d'un menu */
 .filters-select:focus,
 .filters-select:hover {
   border-color: #ff4655;
 }
 
+/* Bouton principal de validation des filtres */
 .filters-submit-btn {
   height: 35px;
   padding: 0 20px;
@@ -53,6 +59,7 @@
   cursor: pointer;
 }
 
+/* Légère teinte plus foncée au survol du bouton */
 .filters-submit-btn:hover {
   background-color: #e03b49;
 }

@@ -1,58 +1,90 @@
+/* Espacement principal et couleur du texte de la page collection */
 .collection-main {
-  padding-top: 40px;
+  padding-top: 35px;
   padding-bottom: 60px;
   color: #ffffff;
 }
 
+/* Titre de la page avec soulignement rouge */
 .collection-title {
   display: inline-block;
-  font-size: 40px;
+  font-size: 26px;
   color: #ffffff;
   padding-bottom: 5px;
   border-bottom: 2px solid #ff4655;
-  margin-bottom: 35px;
-  padding-top: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin-top: 30px;
+  margin-bottom: 30px;
 }
 
+/* Message de chargement ou d'état centré */
 .collection-status {
   text-align: center;
-  margin-top: 60px;
+  margin-top: 40px;
   font-size: 16px;
   color: #b5b5b5;
 }
 
+/* Grille flexible des cartes de jeux de la collection */
 .collection-list {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-start;
   gap: 20px;
 }
 
+/* Conteneur relatif pour positionner le bouton de retrait au-dessus de la carte */
 .collection-card-wrapper {
   position: relative;
-  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
 }
 
+/* Bouton rond (×) placé en haut à droite d'une carte */
 .collection-remove-badge {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  border: none;
-  background-color: #ff4655;
-  color: #ffffff;
-  font-size: 16px;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #4a4a55;
+  background-color: #1f2023;
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 16px;
   cursor: pointer;
-  z-index: 2;
 }
 
+/* Passage au rouge au survol du bouton de retrait */
 .collection-remove-badge:hover {
-  background-color: #e03b49;
+  background-color: #ff4655;
+  border-color: #ff4655;
+}
+
+/* --- Thème clair sur la page Collection (.collection-main.light) --- */
+.collection-main.light {
+  color: #1c1c24;
+}
+
+.collection-main.light .collection-title {
+  color: #1c1c24;
+}
+
+.collection-main.light .collection-status {
+  color: #4a4a58;
+}
+
+.collection-main.light .collection-remove-badge {
+  background-color: #ffffff;
+  border: 1px solid #c8c8d4;
+  color: #1c1c24;
+}
+
+.collection-main.light .collection-remove-badge:hover {
+  background-color: #ff4655;
+  border-color: #ff4655;
+  color: #ffffff;
 }

@@ -1,16 +1,22 @@
 import { useParams, useNavigate } from "react-router-dom";
 import noCover from "../../assets/no-cover.jpg";
 import axios from "axios";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { BsBookmark, BsBookmarkFill } from "react-icons/bs";
 import { MdOutlineRateReview } from "react-icons/md";
-import ReviewModal from "../../components/ReviewModal/ReviewModal";
-import ReviewCard from "../../components/ReviewCard/ReviewCard";
-import GameCard from "../../components/GameCard/GameCard";
+import { ThemeContext } from "../../context/ThemeContext.jsx";
+import SeriesGames from "../../components/SeriesGames/SeriesGames";
+import GameReviews from "../../components/GameReviews/GameReviews.jsx";
 import "./GameDetail.css";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
+// Page détail d'un jeu : infos, collection, jeux similaires et avis avec votes/réponses
 function GameDetail(props) {
   const userToken = props.userToken;
+  const userId = props.userId;
+
+  const { theme } = useContext(ThemeContext);
 
   const params = useParams();
   const id = params.id;
@@ -21,64 +27,22 @@ function GameDetail(props) {
   const [seriesGames, setSeriesGames] = useState([]);
   const [isSaved, setIsSaved] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [reviews, setReviews] = useState([]);
   const [reviewError, setReviewError] = useState("");
 
-  // Add a review to the database
-  const handleAddReview = async (reviewData) => {
-    if (!userToken) {
-      navigate("/login");
-      return;
-    }
-
-    setReviewError("");
-
-    try {
-      const response = await axios.post(
-        "http://localhost:3000/reviews",
-        {
-          gameId: Number(id),
-          title: reviewData.title,
-          text: reviewData.text,
-          rating: reviewData.rating ? reviewData.rating : 5,
-        },
-        {
-          headers: {
-            Authorization: "Bearer " + userToken,
-          },
-        },
-      );
-
-      const updatedReviews = [response.data];
-      for (let i = 0; i < reviews.length; i++) {
-        updatedReviews.push(reviews[i]);
-      }
-      setReviews(updatedReviews);
-      setIsModalOpen(false);
-    } catch (error) {
-      console.log(error.message);
-      if (
-        error.response &&
-        error.response.data &&
-        error.response.data.message
-      ) {
-        setReviewError(error.response.data.message);
-      } else {
-        setReviewError("Unable to publish review.");
-      }
-    }
-  };
-
-  // Toggle game in user's collection in the database
+  // Ajoute ou retire le jeu de la collection de l'utilisateur connecté
   const handleToggleCollection = async () => {
     if (!userToken) {
       navigate("/login");
       return;
     }
 
+    if (!game || !game.id) {
+      return;
+    }
+
     try {
       const response = await axios.post(
-        "http://localhost:3000/user/collection",
+        `${API_URL}/user/collection`,
         {
           gameId: Number(game.id),
         },
@@ -105,66 +69,73 @@ function GameDetail(props) {
         }
       }
     } catch (error) {
-      console.log(error.message);
+      if (
+        error.response &&
+        error.response.data &&
+        error.response.data.message
+      ) {
+        console.log(error.response.data.message);
+      } else {
+        console.log(error.message);
+      }
     }
   };
 
-  // 1. Load game details, series games, and reviews when id changes
+  // Charge la fiche du jeu et les jeux de la même série lorsque l'id change
   useEffect(() => {
-    const fetchGameDetail = async () => {
-      if (!id) {
-        setGame(null);
-        setSeriesGames([]);
-        setReviews([]);
-        setIsLoading(false);
-        return;
-      }
+    setSeriesGames([]);
 
+    if (!id) {
+      setGame(null);
+      setIsLoading(false);
+      return;
+    }
+
+    const fetchGameDetail = async () => {
       setIsLoading(true);
       setReviewError("");
 
+      // Récupération des informations principales du jeu
       try {
-        const response = await axios.get("http://localhost:3000/games/" + id);
+        const response = await axios.get(`${API_URL}/games/${id}`);
         if (response.data) {
           setGame(response.data);
         } else {
           setGame(null);
         }
       } catch (error) {
-        console.log(error.message);
+        if (
+          error.response &&
+          error.response.data &&
+          error.response.data.message
+        ) {
+          console.log(error.response.data.message);
+        } else {
+          console.log(error.message);
+        }
         setGame(null);
-        setSeriesGames([]);
-        setReviews([]);
         setIsLoading(false);
         return;
       }
 
+      // Récupération des jeux liés / de la même série
       try {
         const seriesResponse = await axios.get(
-          "http://localhost:3000/games/" + id + "/game-series",
+          `${API_URL}/games/${id}/game-series`,
         );
         if (seriesResponse.data && seriesResponse.data.results) {
           setSeriesGames(seriesResponse.data.results);
-        } else {
-          setSeriesGames([]);
         }
       } catch (error) {
-        console.log(error.message);
-        setSeriesGames([]);
-      }
-
-      try {
-        const reviewsResponse = await axios.get(
-          "http://localhost:3000/reviews/" + id,
-        );
-        if (reviewsResponse.data) {
-          setReviews(reviewsResponse.data);
+        if (
+          error.response &&
+          error.response.data &&
+          error.response.data.message
+        ) {
+          console.log(error.response.data.message);
         } else {
-          setReviews([]);
+          console.log(error.message);
         }
-      } catch (error) {
-        console.log(error.message);
-        setReviews([]);
       }
 
       setIsLoading(false);
@@ -173,7 +144,7 @@ function GameDetail(props) {
     fetchGameDetail();
   }, [id]);
 
-  // 2. Check if game is already in user's collection when id or userToken changes
+  // Vérifie si le jeu est déjà présent dans la collection de l'utilisateur connecté
   useEffect(() => {
     const checkCollectionStatus = async () => {
       if (!id || !userToken) {
@@ -183,7 +154,7 @@ function GameDetail(props) {
 
       try {
         const collectionResponse = await axios.get(
-          "http://localhost:3000/user/collection",
+          `${API_URL}/user/collection`,
           {
             headers: {
               Authorization: "Bearer " + userToken,
@@ -207,7 +178,15 @@ function GameDetail(props) {
         }
         setIsSaved(alreadySaved);
       } catch (error) {
-        console.log(error.message);
+        if (
+          error.response &&
+          error.response.data &&
+          error.response.data.message
+        ) {
+          console.log(error.response.data.message);
+        } else {
+          console.log(error.message);
+        }
         setIsSaved(false);
       }
     };
@@ -215,33 +194,37 @@ function GameDetail(props) {
     checkCollectionStatus();
   }, [id, userToken]);
 
+  // État de chargement initial
   if (isLoading) {
     return (
-      <main className="container game-detail-main">
+      <main className={`container game-detail-main ${theme}`}>
         <p className="game-detail-status">Loading...</p>
       </main>
     );
   }
 
+  // Cas où aucun jeu n'est trouvé
   if (!game) {
     return (
-      <main className="container game-detail-main">
+      <main className={`container game-detail-main ${theme}`}>
         <p className="game-detail-status">Game not found.</p>
       </main>
     );
   }
 
+  // Image de couverture ou image de remplacement
   let coverImage = noCover;
   if (game.background_image) {
     coverImage = game.background_image;
   }
 
+  // Libellé du bouton de collection selon l'état sauvegardé ou non
   let toggleButtonLabel = "Save to Collection";
   if (isSaved) {
     toggleButtonLabel = "Saved in Collection";
   }
 
-  // Format comma-separated lists cleanly without optional chaining
+  // Mise en forme des listes (plateformes, genres, éditeurs, développeurs) avec des boucles explicites
   let platformsText = "N/A";
   if (game.platforms && game.platforms.length > 0) {
     const names = [];
@@ -294,28 +277,33 @@ function GameDetail(props) {
     }
   }
 
+  // Classification d'âge (ESRB) du jeu, "N/A" si absente
   let ageRatingText = "N/A";
   if (game.esrb_rating && game.esrb_rating.name) {
     ageRatingText = game.esrb_rating.name;
   }
 
+  // Date de sortie du jeu
   let releasedText = "N/A";
   if (game.released) {
     releasedText = game.released;
   }
 
   return (
-    <main className="container game-detail-main">
+    <main className={`container game-detail-main ${theme}`}>
+      {/* Titre principal du jeu */}
       <div className="game-detail-header">
         <h1 className="game-detail-title">{game.name}</h1>
       </div>
 
+      {/* Zone haute : visuel à gauche et actions + métadonnées + description à droite */}
       <section className="game-detail-hero">
         <div className="game-detail-cover-box">
           <img src={coverImage} alt={game.name} className="game-detail-cover" />
         </div>
 
         <div className="game-detail-info">
+          {/* Boutons d'action en haut à droite */}
           <div className="game-detail-actions">
             <button
               type="button"
@@ -349,6 +337,7 @@ function GameDetail(props) {
 
           {reviewError && <p className="game-detail-error">{reviewError}</p>}
 
+          {/* Grille des informations techniques du jeu */}
           <div className="game-detail-meta-grid">
             <div className="game-detail-meta-col">
               <div className="game-detail-meta-block">
@@ -385,6 +374,7 @@ function GameDetail(props) {
             </div>
           </div>
 
+          {/* Description complète du jeu */}
           <div className="game-detail-about">
             <h2 className="game-detail-about-title">About</h2>
             <p className="game-detail-description">{game.description_raw}</p>
@@ -392,42 +382,19 @@ function GameDetail(props) {
         </div>
       </section>
 
-      {isModalOpen && (
-        <ReviewModal
-          onClose={() => {
-            setIsModalOpen(false);
-          }}
-          onAddReview={handleAddReview}
-        />
-      )}
+      {/* Section des jeux similaires / de la même série */}
+      <SeriesGames gameName={game.name} seriesGames={seriesGames} />
 
-      {seriesGames.length > 0 && (
-        <section className="game-detail-section">
-          <h2 className="game-detail-section-title">Games like {game.name}</h2>
-          <div className="game-detail-series-list">
-            {seriesGames.slice(0, 5).map((seriesGame) => {
-              return <GameCard key={seriesGame.id} game={seriesGame} />;
-            })}
-          </div>
-        </section>
-      )}
-
-      <section className="game-detail-section">
-        <h2 className="game-detail-section-title">Reviews</h2>
-        {reviews.length === 0 ? (
-          <p className="game-detail-empty">No review for this game !</p>
-        ) : (
-          <ul className="game-detail-reviews-list">
-            {reviews.map((review) => {
-              return (
-                <li key={review._id} className="game-detail-review-item">
-                  <ReviewCard review={review} />
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
+      {/* Section des avis utilisateurs */}
+      <GameReviews
+        gameId={id}
+        userToken={userToken}
+        userId={userId}
+        isModalOpen={isModalOpen}
+        setIsModalOpen={setIsModalOpen}
+        reviewError={reviewError}
+        setReviewError={setReviewError}
+      />
     </main>
   );
 }

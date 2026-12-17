@@ -1,5 +1,6 @@
 import "./Filters.css";
 
+// Composant des filtres (plateforme, genre et tri)
 function Filters(props) {
   const platform = props.platform;
   const setPlatform = props.setPlatform;
@@ -9,6 +10,7 @@ function Filters(props) {
   const setSortBy = props.setSortBy;
   const setPage = props.setPage;
 
+  // Quand on choisit une plateforme, on met à jour l'état et on revient à la page 1
   const handlePlatformChange = (event) => {
     setPlatform(event.target.value);
     if (setPage) {
@@ -16,6 +18,7 @@ function Filters(props) {
     }
   };
 
+  // Quand on choisit un genre, on met à jour l'état et on revient à la page 1
   const handleGenreChange = (event) => {
     setGenre(event.target.value);
     if (setPage) {
@@ -23,6 +26,7 @@ function Filters(props) {
     }
   };
 
+  // Quand on change le tri, on met à jour l'état et on revient à la page 1
   const handleSortChange = (event) => {
     setSortBy(event.target.value);
     if (setPage) {
@@ -30,6 +34,7 @@ function Filters(props) {
     }
   };
 
+  // Bouton pour valider les filtres et revenir à la première page
   const handleApplyFilters = () => {
     if (setPage) {
       setPage(1);
@@ -38,6 +43,7 @@ function Filters(props) {
 
   return (
     <div className="filters">
+      {/* Filtres de gauche : plateforme et genre */}
       <div className="filters-left">
         <select
           className="filters-select"
@@ -68,6 +74,7 @@ function Filters(props) {
         </select>
       </div>
 
+      {/* Filtres de droite : ordre de tri et bouton de validation */}
       <div className="filters-right">
         <select
           className="filters-select"

@@ -4,8 +4,10 @@ const axios = require("axios");
 const router = express.Router();
 const apiKey = process.env.RAWG_API_KEY;
 
+// Récupère la liste des jeux depuis l'API RAWG avec pagination, recherche, filtres et tri
 router.post("/games", async (req, res) => {
   try {
+    // Valeurs par défaut pour la pagination
     let page = 1;
     if (req.body && req.body.page) {
       page = req.body.page;
@@ -16,12 +18,14 @@ router.post("/games", async (req, res) => {
       pageSize = req.body.page_size;
     }
 
+    // Paramètres de base envoyés à l'API RAWG (incluant la clé API côté serveur)
     const params = {
       key: apiKey,
       page: page,
       page_size: pageSize,
     };
 
+    // Ajoute dynamiquement les autres critères non vides (search, platforms, genres, ordering, etc.)
     if (req.body) {
       const keys = Object.keys(req.body);
       for (let i = 0; i < keys.length; i++) {
@@ -46,6 +50,7 @@ router.post("/games", async (req, res) => {
   }
 });
 
+// Récupère les informations détaillées d'un jeu selon son identifiant RAWG
 router.get("/games/:id", async (req, res) => {
   try {
     const response = await axios.get(
@@ -60,6 +65,7 @@ router.get("/games/:id", async (req, res) => {
   }
 });
 
+// Récupère les jeux liés ou de la même série pour un identifiant de jeu donné
 router.get("/games/:id/game-series", async (req, res) => {
   try {
     const response = await axios.get(

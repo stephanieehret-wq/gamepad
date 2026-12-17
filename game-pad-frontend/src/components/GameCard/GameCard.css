@@ -1,3 +1,4 @@
+/* Lien autour de la carte avec largeur fixe en pixels */
 .game-card-link {
   text-decoration: none;
   display: block;
@@ -5,6 +6,7 @@
   flex-shrink: 0;
 }
 
+/* Conteneur principal de la carte */
 .game-card {
   position: relative;
   width: 100%;
@@ -14,17 +16,21 @@
   border: 1px solid #2a2a30;
 }
 
+/* Bordure rouge au survol de la carte */
 .game-card:hover {
   border-color: #ff4655;
 }
 
+/* Image de couverture qui remplit la carte */
 .game-card-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  border-radius: 10px;
 }
 
+/* Zone d'information placée en bas de la carte */
 .game-card-overlay {
   position: absolute;
   left: 0px;
@@ -34,6 +40,7 @@
   background-color: #2a2a30;
 }
 
+/* Titre du jeu */
 .game-card-title {
   margin: 0px;
   font-size: 13px;
@@ -42,6 +49,7 @@
   line-height: 20px;
 }
 
+/* Note du jeu en dessous du titre */
 .game-card-rating {
   margin-top: 5px;
   margin-right: 0px;

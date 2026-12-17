@@ -1,3 +1,4 @@
+/* Conteneur principal de la pagination centré en flexbox */
 .pagination {
   display: flex;
   flex-wrap: wrap;
@@ -8,6 +9,7 @@
   margin-bottom: 20px;
 }
 
+/* Boutons de navigation (flèches et numéros de pages) */
 .pagination-btn {
   min-width: 35px;
   height: 35px;
@@ -20,16 +22,19 @@
   cursor: pointer;
 }
 
+/* Mise en valeur au survol uniquement sur les boutons actifs */
 .pagination-btn:hover:not(:disabled) {
   border-color: #ff4655;
   color: #ff4655;
 }
 
+/* Aspect grisé quand un bouton est désactivé */
 .pagination-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
 
+/* Bouton de la page actuellement sélectionnée */
 .pagination-btn.active-page {
   background-color: #ff4655;
   border-color: #ff4655;
@@ -38,12 +43,14 @@
   cursor: default;
 }
 
+/* Séparateurs "..." entre les groupes de pages */
 .pagination-dots {
   color: #a0a0ab;
   font-size: 13px;
   padding: 0px 5px;
 }
 
+/* Texte indiquant la page courante sur le total */
 .pagination-info {
   margin-left: 10px;
   font-size: 13px;

@@ -1,8 +1,10 @@
+/* Espacement vertical principal des pages d'authentification */
 .auth-main {
   padding-top: 55px;
   padding-bottom: 65px;
 }
 
+/* Disposition côte à côte (encart info + formulaire) centrée en flexbox */
 .auth-layout {
   display: flex;
   flex-wrap: wrap;
@@ -11,6 +13,7 @@
   gap: 30px;
 }
 
+/* Carte sombre commune à l'encart d'information et au formulaire */
 .auth-card {
   width: 360px;
   padding: 30px;
@@ -20,12 +23,14 @@
   color: #ffffff;
 }
 
+/* Alignement vertical des éléments dans la carte d'information */
 .auth-info {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
 }
 
+/* Titre de la carte d'information */
 .auth-info-title {
   margin-top: 0px;
   margin-bottom: 20px;
@@ -33,6 +38,7 @@
   color: #ffffff;
 }
 
+/* Ligne d'information (icône + texte) */
 .auth-info-row {
   display: flex;
   align-items: flex-start;
@@ -40,12 +46,14 @@
   margin-bottom: 15px;
 }
 
+/* Taille et alignement de l'icône */
 .auth-info-icon {
   font-size: 15px;
   line-height: 20px;
   flex-shrink: 0;
 }
 
+/* Texte descriptif d'une ligne d'information */
 .auth-info-text {
   margin: 0px;
   font-size: 13px;
@@ -53,6 +61,7 @@
   color: #d4d4dc;
 }
 
+/* Titre du formulaire (Login / Sign up) */
 .auth-form-title {
   margin-top: 0px;
   margin-bottom: 20px;
@@ -60,10 +69,12 @@
   color: #ffffff;
 }
 
+/* Espacement sous chaque champ de formulaire */
 .auth-field {
   margin-bottom: 15px;
 }
 
+/* Champ de saisie (email, mot de passe, etc.) avec bordures en pixels */
 .auth-input {
   width: 100%;
   padding: 10px 15px;
@@ -76,14 +87,17 @@
   outline: none;
 }
 
+/* Couleur du placeholder dans les champs */
 .auth-input::placeholder {
   color: #9a9aa6;
 }
 
+/* Bordure rouge quand le champ a le focus */
 .auth-input:focus {
   border-color: #ff4655;
 }
 
+/* Message d'erreur en cas d'échec de connexion ou d'inscription */
 .auth-error {
   margin-top: 0px;
   margin-bottom: 15px;
@@ -91,6 +105,7 @@
   color: #ff6b78;
 }
 
+/* Bouton rouge principal de validation du formulaire */
 .auth-submit-btn {
   width: 100%;
   padding: 10px 15px;
@@ -103,10 +118,12 @@
   cursor: pointer;
 }
 
+/* Maintient le rouge au survol du bouton */
 .auth-submit-btn:hover {
   background-color: #ff4655;
 }
 
+/* Lien centré pour basculer entre connexion et inscription */
 .auth-switch-link {
   display: block;
   text-align: center;
@@ -114,12 +131,54 @@
   margin-top: 15px;
 }
 
+/* Texte secondaire du lien de bascule */
 .auth-switch-text {
   font-size: 12px;
   color: #9a9aa6;
 }
 
+/* Mise en évidence du texte au survol du lien */
 .auth-switch-link:hover .auth-switch-text {
   color: #ffffff;
   text-decoration: underline;
+}
+
+/* --- Thème clair doux sur la page d'authentification --- */
+.app-container.light .auth-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e6ee;
+  color: #1c1c24;
+  box-shadow: 0 8px 24px rgba(17, 19, 25, 0.06);
+}
+
+.app-container.light .auth-info-title,
+.app-container.light .auth-form-title {
+  color: #1c1c24;
+}
+
+.app-container.light .auth-info-text {
+  color: #4a4d5c;
+}
+
+.app-container.light .auth-input {
+  background-color: #f4f6f9;
+  border: 1px solid #d5dbe5;
+  color: #1c1c24;
+}
+
+.app-container.light .auth-input::placeholder {
+  color: #7c8294;
+}
+
+.app-container.light .auth-input:focus {
+  border-color: #ff4655;
+  background-color: #ffffff;
+}
+
+.app-container.light .auth-switch-text {
+  color: #5c6273;
+}
+
+.app-container.light .auth-switch-link:hover .auth-switch-text {
+  color: #1c1c24;
 }

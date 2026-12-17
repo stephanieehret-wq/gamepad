@@ -158,6 +158,12 @@
   margin-top: 30px;
 }
 
+.game-detail-section-title sup {
+  font-size: 12px;
+  color: #ff4655;
+  margin-left: 2px;
+}
+
 .game-detail-series-list {
   display: flex;
   flex-wrap: wrap;
@@ -172,17 +178,76 @@
   margin-top: 15px;
 }
 
-.game-detail-reviews-list {
+.game-detail-reviews-wrapper {
   width: 100%;
   max-width: 720px;
   display: flex;
   flex-direction: column;
+}
+
+.game-detail-most-relevant-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-top: 0px;
+  margin-bottom: 14px;
+}
+
+.game-detail-reviews-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
   gap: 15px;
   list-style: none;
-  padding: 0;
-  margin: 0;
+  padding: 0px;
+  margin: 0px;
 }
 
 .game-detail-review-item {
   width: 100%;
+}
+
+/* --- Thème clair sur la page GameDetail --- */
+.app-container.light .game-detail-main {
+  color: #1c1c24;
+}
+
+.app-container.light .game-detail-status,
+.app-container.light .game-detail-empty {
+  color: #4a4a58;
+}
+
+.app-container.light .game-detail-title,
+.app-container.light .game-detail-meta-value,
+.app-container.light .game-detail-section-title,
+.app-container.light .game-detail-most-relevant-title {
+  color: #1c1c24;
+}
+
+.app-container.light .game-detail-cover-box {
+  background-color: #ececf2;
+}
+
+.app-container.light .game-detail-btn {
+  background-color: #ffffff;
+  color: #1c1c24;
+  border: 1px solid #d5dbe5;
+}
+
+.app-container.light .game-detail-btn:hover {
+  border-color: #ff4655;
+}
+
+.app-container.light .game-detail-btn-saved {
+  border-color: #2e7d32;
+  color: #2e7d32;
+}
+
+.app-container.light .game-detail-meta-label,
+.app-container.light .game-detail-about-title {
+  color: #5c5c6b;
+}
+
+.app-container.light .game-detail-description {
+  color: #2c2c38;
 }

@@ -1,8 +1,10 @@
+/* Espacement vertical de la zone principale de la page d'accueil */
 .home-main {
   padding-top: 35px;
   padding-bottom: 50px;
 }
 
+/* Centrage du titre / logo en haut de la page d'accueil */
 .home-title {
   display: flex;
   justify-content: center;
@@ -11,12 +13,14 @@
   margin-bottom: 20px;
 }
 
+/* Hauteur fixe du logo en pixels et largeur proportionnelle */
 .home-title-logo {
   height: 45px;
   width: auto;
   display: block;
 }
 
+/* Sous-titre centré sous la barre de recherche quand il n'y a pas de recherche active */
 .home-subtitle {
   width: 100%;
   text-align: center;
@@ -26,6 +30,7 @@
   margin-bottom: 30px;
 }
 
+/* Titre de section et compteur de résultats centrés */
 .home-section-title,
 .home-results-count {
   font-size: 20px;
@@ -37,6 +42,7 @@
   justify-content: center;
 }
 
+/* Message de chargement ou d'absence de résultats */
 .home-status {
   text-align: center;
   color: #a0a0ab;
@@ -45,9 +51,24 @@
   margin-bottom: 40px;
 }
 
+/* Grille des cartes de jeux en flexbox avec retour à la ligne et espacement */
 .games-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 15px;
+}
+
+/* --- Thème clair sur la page d'accueil (.home-main.light) --- */
+.home-main.light .home-subtitle,
+.home-main.light .home-status {
+  color: #4a4a58;
+}
+
+.home-main.light .home-section-title,
+.home-main.light .home-results-count {
+  color: #1c1c24;
+}
+.app-container.light .home-title-logo {
+  filter: brightness(0);
 }
