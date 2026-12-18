@@ -86,7 +86,13 @@
   color: #16a34a;
 }
 
-.review-vote-btn-down {
+.review-card .review-vote-btn.review-vote-btn-up,
+.review-card .review-vote-btn.review-vote-btn-up svg {
+  color: #16a34a;
+}
+
+.review-card .review-vote-btn.review-vote-btn-down,
+.review-card .review-vote-btn.review-vote-btn-down svg {
   color: #dc2626;
 }
 
@@ -182,4 +188,64 @@
   border: 1px solid #4a4a55;
   border-radius: 6px;
   cursor: pointer;
+}
+/* Carte d'avis en mode Light : gris clair/moyen doux, pas noir */
+.app-container.light .review-card {
+  background-color: #e5e7eb;
+  border: 1px solid #cbd5e1;
+}
+
+.app-container.light .review-card-relevant {
+  border: 1px solid #dc2626;
+}
+
+.app-container.light .review-card-title {
+  color: #111827;
+}
+
+.app-container.light .review-card-text {
+  color: #1f2937;
+}
+
+.app-container.light .review-card-author {
+  color: #374151;
+}
+
+.app-container.light .review-card-date {
+  color: #4b5563;
+}
+
+.app-container.light .review-replies-title {
+  color: #1f2937;
+}
+
+/* Bloc de réponse en mode Light : légèrement plus foncé/marqué que la carte, sans être noir */
+.app-container.light .review-reply-item {
+  background-color: #d1d5db;
+  border: 1px solid #9ca3af;
+}
+
+.app-container.light .review-reply-author {
+  color: #111827;
+}
+
+.app-container.light .review-reply-text {
+  color: #1f2937;
+}
+
+.app-container.light .review-reply-date {
+  color: #4b5563;
+}
+
+/* Champ et bouton de réponse en mode Light */
+.app-container.light .review-reply-input {
+  background-color: #f3f4f6;
+  color: #111827;
+  border: 1px solid #9ca3af;
+}
+
+.app-container.light .review-reply-btn {
+  background-color: #d1d5db;
+  color: #111827;
+  border: 1px solid #9ca3af;
 }

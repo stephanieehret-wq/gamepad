@@ -50,7 +50,7 @@ function Home(props) {
               body[item.key] = item.value;
             }
           }
-
+          console.log(API_URL);
           const response = await axios.post(`${API_URL}/games`, body);
 
           if (response.data && response.data.results) {

@@ -1,7 +1,7 @@
-/* Fond sombre et bordure rouge en bas du header */
+/* Fond sombre et soulignement gris discret en bas du header */
 header {
   background-color: #1f2023;
-  border-bottom: 3px solid #ff4655;
+  border-bottom: 1px solid #34373d;
 }
 
 /* Alignement horizontal du logo et de la navigation dans le conteneur */
@@ -95,6 +95,33 @@ header .container {
   font-weight: 600;
   color: #ffffff;
 }
+
+/* --- Option claire (.app-container.light) --- */
+.app-container.light header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app-container.light .header-link,
+.app-container.light .header-user-info {
+  background-color: #ffffff;
+}
+
+.app-container.light .header-link,
+.app-container.light .header-username {
+  color: #1f2023;
+}
+
+.app-container.light .header-link:hover {
+  background-color: #ff4655;
+  color: #ffffff;
+}
+
+.app-container.light .header-user-info:hover {
+  background-color: #f0f0f0;
+}
+
+/* Passe le logo en noir sur le fond clair (à retirer si ton image de logo est déjà sombre) */
 .app-container.light .header-logo-img {
   filter: brightness(0);
 }
